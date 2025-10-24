@@ -18,10 +18,12 @@ int puts(const char *s)
     while (s[len] != '\0')
         len++;
 
-    if (write(1, s, len) < 0)
+    if (write(1, s, len) < 0) {
         return -1;
-    if (write(1, "\n", 1) < 0)
+    }
+    if (write(1, "\n", 1) < 0) {
         return -1;
+    }
 
     return (int)(len + 1);
 }

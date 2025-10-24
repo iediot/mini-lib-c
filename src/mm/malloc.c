@@ -14,8 +14,9 @@ void *malloc(size_t size)
 		return NULL;
 
 	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-	if (ptr == MAP_FAILED)
+	if (ptr == MAP_FAILED) {
 		return NULL;
+    }
 
 	if (mem_list_add(ptr, size) < 0) {
 		munmap(ptr, size);
@@ -28,19 +29,23 @@ void *malloc(size_t size)
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	if (mem_list_head.next == NULL)
+	if (mem_list_head.next == NULL) {
 		mem_list_init();
+    }
 
-	if (nmemb == 0 || size == 0)
+	if (nmemb == 0 || size == 0) {
 		return NULL;
+    }
 
-	if (nmemb > ((size_t)-1) / size)
+	if (nmemb > ((size_t)-1) / size) {
 		return NULL;
+    }
 
 	size_t total = nmemb * size;
 	void *ptr = malloc(total);
-	if (!ptr)
+	if (!ptr) {
 		return NULL;
+    }
 
 	memset(ptr, 0, total);
 	return ptr;
@@ -49,15 +54,18 @@ void *calloc(size_t nmemb, size_t size)
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
-	if (mem_list_head.next == NULL)
+	if (mem_list_head.next == NULL) {
 		mem_list_init();
+    }
 
-	if (ptr == NULL)
+	if (ptr == NULL) {
 		return;
+    }
 
 	struct mem_list *item = mem_list_find(ptr);
-	if (!item)
+	if (!item) {
 		return;
+    }
 
 	munmap(item->start, item->len);
 	mem_list_del(item->start);
@@ -66,11 +74,13 @@ void free(void *ptr)
 void *realloc(void *ptr, size_t size)
 {
 	/* TODO: Implement realloc(). */
-	if (mem_list_head.next == NULL)
+	if (mem_list_head.next == NULL) {
 		mem_list_init();
+    }
 
-	if (ptr == NULL)
+	if (ptr == NULL) {
 		return malloc(size);
+    }
 
 	if (size == 0) {
 		free(ptr);
@@ -78,12 +88,14 @@ void *realloc(void *ptr, size_t size)
 	}
 
 	struct mem_list *it = mem_list_find(ptr);
-	if (!it)
+	if (!it) {
 		return NULL;
+    }
 
 	void *np = mremap(ptr, it->len, size, MREMAP_MAYMOVE);
-	if (np == MAP_FAILED)
+	if (np == MAP_FAILED) {
 		return NULL;
+    }
 
 	mem_list_del(ptr);
 	(void)mem_list_add(np, size);
@@ -93,15 +105,18 @@ void *realloc(void *ptr, size_t size)
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	if (mem_list_head.next == NULL)
+	if (mem_list_head.next == NULL) {
 		mem_list_init();
+    }
 
 	if (nmemb == 0 || size == 0) {
 		free(ptr);
 		return NULL;
 	}
-	if (nmemb > ((size_t)-1) / size)
+
+	if (nmemb > ((size_t)-1) / size) {
 		return NULL;
+    }
 
 	return realloc(ptr, nmemb * size);
 }
