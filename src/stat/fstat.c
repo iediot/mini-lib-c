@@ -8,9 +8,11 @@ int fstat(int fd, struct stat *st)
 {
 	/* TODO: Implement fstat(). */
 	long ret = syscall(__NR_fstat, fd, st);
+
 	if (ret < 0) {
 		errno = -(int)ret;
 		return -1;
 	}
+
 	return ret;
 }

@@ -14,6 +14,7 @@ void *malloc(size_t size)
 		return NULL;
 
 	void *ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
 	if (ptr == MAP_FAILED) {
 		return NULL;
     }
@@ -43,6 +44,7 @@ void *calloc(size_t nmemb, size_t size)
 
 	size_t total = nmemb * size;
 	void *ptr = malloc(total);
+
 	if (!ptr) {
 		return NULL;
     }
@@ -63,6 +65,7 @@ void free(void *ptr)
     }
 
 	struct mem_list *item = mem_list_find(ptr);
+
 	if (!item) {
 		return;
     }

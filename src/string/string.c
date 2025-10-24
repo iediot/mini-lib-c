@@ -198,7 +198,6 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
-
 	size_t i = 0;
 	unsigned char *src = (unsigned char *)source;
 	unsigned char val = (unsigned char)value;

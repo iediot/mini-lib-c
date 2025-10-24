@@ -10,10 +10,12 @@
 int nanosleep(const struct timespec *req, struct timespec *rem)
 {
     long rc = syscall(__NR_nanosleep, req, rem);
+
     if (rc < 0) {
         errno = (int)-rc;
         return -1;
     }
+
     return 0;
 }
 
@@ -21,8 +23,9 @@ unsigned int sleep(unsigned int seconds)
 {
     struct timespec req = { (time_t)seconds, 0 }, rem = { 0, 0 };
 
-    while (nanosleep(&req, &rem) == -1 && errno == EINTR)
+    while (nanosleep(&req, &rem) == -1 && errno == EINTR) {
         req = rem;
+    }
 
     return (unsigned int)rem.tv_sec;
 }
