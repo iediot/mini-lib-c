@@ -8,5 +8,10 @@
 int open(const char *filename, int flags, ...)
 {
 	/* TODO: Implement open system call. */
-	return -1;
+	long ret = syscall(__NR_openat, AT_FDCWD, filename, flags, 0);
+	if (ret < 0) {
+		errno = (int)-ret;
+		return -1;
+	}
+	return (int)ret;
 }
