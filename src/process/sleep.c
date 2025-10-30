@@ -9,10 +9,10 @@
 
 int nanosleep(const struct timespec *req, struct timespec *rem)
 {
-    long rc = syscall(__NR_nanosleep, req, rem);
+    long ret = syscall(__NR_nanosleep, req, rem);
 
-    if (rc < 0) {
-        errno = (int)-rc;
+    if (ret < 0) {
+        errno = (int)-ret;
         return -1;
     }
 
