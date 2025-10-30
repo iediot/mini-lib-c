@@ -10,7 +10,7 @@ int fstat(int fd, struct stat *st)
 	long ret = syscall(__NR_fstat, fd, st);
 
 	if (ret < 0) {
-		errno = -(int)ret;
+		errno = (int)-ret;
 		return -1;
 	}
 

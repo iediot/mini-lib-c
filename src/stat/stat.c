@@ -8,10 +8,10 @@
 int stat(const char *restrict path, struct stat *restrict buf)
 {
 	/* TODO: Implement stat(). */
-	long rc = syscall(__NR_newfstatat, AT_FDCWD, path, buf, 0);
+	long ret = syscall(__NR_stat, path, buf);
 
-	if (rc < 0) {
-		errno = (int)-rc;
+	if (ret < 0) {
+		errno = (int)-ret;
 		return -1;
 	}
 
